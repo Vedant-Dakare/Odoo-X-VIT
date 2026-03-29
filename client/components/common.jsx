@@ -75,6 +75,7 @@ export function GlobalStyles() {
       @keyframes pulseGlow { 0%,100% { box-shadow:0 0 0 0 rgba(79,142,247,0.3); } 50% { box-shadow:0 0 0 8px rgba(79,142,247,0); } }
       @keyframes spin { to { transform:rotate(360deg); } }
       @keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+      @keyframes scanSweep { 0% { transform: translateY(-110%); } 100% { transform: translateY(240%); } }
       .fade-up { animation: fadeUp 0.35s ease both; }
       .stagger-1 { animation-delay:0.05s; }
       .stagger-2 { animation-delay:0.1s; }

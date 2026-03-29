@@ -224,7 +224,7 @@ export function SubmitPage() {
   const currSym = currencies.find((c) => c.code === form.currency)?.symbol || form.currency;
 
   return (
-    <div style={{ maxWidth: "720px" }} className="fade-up">
+    <div style={{ width: "90%" }} className="fade-up">
       <div style={{ background: "rgba(79,142,247,0.06)", border: "1px dashed rgba(79,142,247,0.35)", borderRadius: "var(--radius)", padding: "24px", marginBottom: "20px", textAlign: "center" }}>
         <div style={{ fontSize: "36px", marginBottom: "10px" }}>📸</div>
         <h3 style={{ color: "var(--accent)", fontSize: "16px", fontWeight: 700, marginBottom: "6px" }}>AI-Powered Receipt Scanner</h3>
@@ -250,7 +250,53 @@ export function SubmitPage() {
           <div style={{ marginTop: "16px", display: "flex", gap: "16px", alignItems: "flex-start", justifyContent: "center", flexWrap: "wrap" }}>
             <div>
               <div style={{ color: "var(--text2)", fontSize: "11px", marginBottom: "6px", fontWeight: 600 }}>UPLOADED RECEIPT</div>
-              <img src={ocr.preview} alt="Receipt" style={{ maxHeight: "160px", maxWidth: "200px", borderRadius: "10px", border: "1px solid var(--border2)", objectFit: "contain", background: "#fff" }} />
+              <div
+                style={{
+                  position: "relative",
+                  display: "inline-block",
+                  borderRadius: "10px",
+                  overflow: "hidden",
+                  boxShadow: ocr.loading ? "0 0 0 1px rgba(16,185,129,0.5), 0 0 20px rgba(16,185,129,0.25)" : "none",
+                }}
+              >
+                <img
+                  src={ocr.preview}
+                  alt="Receipt"
+                  style={{
+                    maxHeight: "160px",
+                    maxWidth: "200px",
+                    borderRadius: "10px",
+                    border: "1px solid var(--border2)",
+                    objectFit: "contain",
+                    background: "#fff",
+                    filter: ocr.loading ? "saturate(1.06) contrast(1.04)" : "none",
+                  }}
+                />
+                {ocr.loading && (
+                  <>
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background: "rgba(16,185,129,0.08)",
+                        pointerEvents: "none",
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        height: "40%",
+                        background: "linear-gradient(180deg, rgba(16,185,129,0) 0%, rgba(16,185,129,0.45) 52%, rgba(16,185,129,0) 100%)",
+                        animation: "scanSweep 1s linear infinite",
+                        pointerEvents: "none",
+                      }}
+                    />
+                  </>
+                )}
+              </div>
             </div>
             {ocr.rawData && (
               <div style={{ textAlign: "left" }}>
